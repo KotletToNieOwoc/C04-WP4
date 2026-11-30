@@ -1,0 +1,14 @@
+GIVEN
+Force, axial: 266.0 / transv.: 753.0
+Material ultimate tensile stress: 572000000.0
+Area, net tension: 0.00012 
+ shear-bearing: 2.4e-05
+K_t: 0.76 / K_bru: 2.6
+
+COMPUTED
+P_u: 52166.4
+P_bru: 35692.8
+P_tu: 9884.16
+R_a: 0.007452483414021875
+R_tr: 0.07618249805749806
+M.S.: 11.931265688008805
