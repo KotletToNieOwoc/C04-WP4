@@ -4,16 +4,20 @@ import math
 # ----- Inputs -----
 
 # Position of each fastener with respect to origin at centroid of backup plate [m]
-fastener_pos = np.array([[-0.02171425, 0.00428575], # x, z
-                            [-0.02171425, -0.00428575],
-                            [0.02171425, 0.00428575],
-                            [0.02171425, -0.00428575]])
+fastener_pos = np.array([
+    [1, -5.0], # x, z
+    [1, 7.0],
+    [-1, -7.0],
+    [-1, 5.0]
+])
 
 # Area of each fastener [m^2]
-fastener_areas = np.array([1,44256E-05, 
-                           1,44256E-05, 
-                           1,44256E-05,
-                           1,44256E-05])
+fastener_areas = np.array([
+    10, 
+    10, 
+    10,
+    10
+])
 
 # Applied forces [N]
 # F_x = 5.594 * 10 ^(-3)
@@ -26,7 +30,7 @@ F_y = 266
 M_z = -6.153e-3
 
 # Backup plate fastener hole diameter [m]
-D_2 = 0.0042857
+D_2 = 1
 
 # Backup plate thickness [m]
 t_2 = 0.5
@@ -41,6 +45,7 @@ t_3 = 0.3
 
 # Number of fasteners (calculated automatically)
 n_f = len(fastener_areas)
+
 # Bearing strength of backup plate
 bearing_strength_backup = 100
 # Yield stress of backup plate
@@ -129,49 +134,75 @@ def calc_out_plane_forces(M_z,x_cg):
     return F_tension
 
 
-# 4.9 - Calculate shear stress due to pull forces
-def calc_pull_through_stress(F_pull_f, D_fi, D_fo, t):
-    #A_contact = (math.pi / 4) * ( (D_fo ** 2) - (D_fi ** 2) )
-    #normal_stress = F_f / contact_area
-    A_shear = math.pi * D_fi * t
-    A_contact = (math.pi / 4) * (D_fo**2 - D_fi**2)
-    tau = F_pull_f / A_shear
-    sigma = F_pull_f / A_contact
-
-    return tau, sigma
-
-
 # 4.9 - Von Mises criterion check
-def check_von_mises(tau, sigma, sigma_yield):
-    Y = np.sqrt(np.square(sigma) + 3 * (tau**2))
-    return Y, Y <= sigma_yield
+D_shear_backup = 0.00425
+D_shear_wall = 0.00425
 
+# Use the factor of safety required by your project.
+# 1.0 means checking directly against yield stress.
+FS_pull_through = 1.0
 
+def calc_min_pull_through_thickness_backup(
+        F_pull_f, D_shear_backup, D_fi, D_fo, yield_stress_backup, FS_pull_through):
 
+    # Annular contact area [m^2]
+    A_contact = (math.pi / 4) * (D_fo**2 - D_fi**2)
 
-# ----- Analysis program -----
-np.set_printoptions(precision=2)
-print("\n")
-x_cg, z_cg = calc_cg()
-M_y = calc_M_y(x_cg=x_cg, z_cg=z_cg)
-F_plane_f = calc_in_plane_forces(M_y, x_cg, z_cg)
-s_bear_backup = calc_bearing_stress(F_plane_f, D_2, t_2)
-s_bear_vehicle = calc_bearing_stress(F_plane_f, D_2, t_3)
-F_pull_f = calc_out_plane_forces(M_z, x_cg)
-s_shear_backup, s_normal_backup = calc_pull_through_stress(F_pull_f, D_fi, D_fo, t_2)
-s_shear_vehicle, s_normal_vehicle = calc_pull_through_stress(F_pull_f, D_fi, D_fo, t_3)
+    # Normal stress on the outer surface [Pa]
+    sigma_normal = np.abs(F_pull_f) / A_contact
 
-print('\n----------------------- Analysis results -----------------------\n')
-print('Bearing stresses (on backup wall):\n', s_bear_backup)
-print('Bearing strength check: ', check_bearing(s_bear_backup, bearing_strength_backup))
-print('Pull through shear stresses (on backup wall):\n', s_shear_backup)
-print('Von Mises: ', check_von_mises(s_shear_backup, s_normal_backup, yield_stress_backup))
-print('\n')
-print('Bearing stresses (on vehicle wall):\n', s_bear_vehicle)
-print('Bearing strength check: ', check_bearing(s_bear_vehicle, bearing_strength_vehicle))
-print('Pull through shear stresses (on vehicle wall):\n', s_shear_vehicle)
-print('Von Mises: ', check_von_mises(s_shear_vehicle, s_normal_vehicle, yield_stress_wall))
-print('\n----------------------------------------------------------------')
+    # Allowable equivalent stress [Pa]
+    sigma_allow = yield_stress_backup / FS_pull_through
+
+    # Von Mises criterion(after rearranging it):
+    tau_2 = np.sqrt((sigma_allow**2 - sigma_normal**2)/3)
+
+    if np.any(tau_2 <= 0):
+        raise ValueError(
+            "Normal stress alone reaches or exceeds the allowable stress. "
+            "Increasing thickness cannot satisfy this check."
+        )
+
+    # Solve for thickness using(it has been rearranged for t):
+    # tau = F_pull_f / (pi * D_shear * t)
+    t_2_min = (
+        np.sqrt(3) * np.abs(F_pull_f)
+        / (math.pi * D_shear_backup * np.sqrt(tau_2))
+    )
+
+    # The plate must satisfy the most heavily loaded fastener
+    return np.max(t_2_min), tau_2
+
+def calc_min_pull_through_thickness_wall(
+        F_pull_f, D_shear_wall, D_fi, D_fo, yield_stress_wall, FS_pull_through):
+
+    # Annular contact area [m^2]
+    A_contact = (math.pi / 4) * (D_fo**2 - D_fi**2)
+
+    # Normal stress on the outer surface [Pa]
+    sigma_normal = np.abs(F_pull_f) / A_contact
+
+    # Allowable equivalent stress [Pa]
+    sigma_allow = yield_stress_wall / FS_pull_through
+
+    # Von Mises criterion(after rearranging it):
+    tau_3 = np.sqrt((sigma_allow**2 - sigma_normal**2)/3)
+
+    if np.any(tau_3 <= 0):
+        raise ValueError(
+            "Normal stress alone reaches or exceeds the allowable stress. "
+            "Increasing thickness cannot satisfy this check."
+        )
+
+    # Solve for thickness using(it has been rearranged for t):
+    # tau = F_pull_f / (pi * D_shear * t)
+    t_3_min = (
+        np.sqrt(3) * np.abs(F_pull_f)
+        / (math.pi * D_shear_backup * np.sqrt(tau_3))
+    )
+
+    # The plate must satisfy the most heavily loaded fastener
+    return np.max(t_3_min), tau_3
 
 
 
