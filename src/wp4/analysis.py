@@ -23,7 +23,7 @@ fastener_areas = np.array([1,44256E-05,
 F_x = 266
 F_z = 753
 F_y = 266
-M_z = -6.153 * 10 ^(-3)
+M_z = -6.153e-3
 
 # Backup plate fastener hole diameter [m]
 D_2 = 0.0042857
