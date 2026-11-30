@@ -10,10 +10,10 @@ fastener_pos = np.array([[-0.02171425, 0.00428575], # x, z
                             [0.02171425, -0.00428575]])
 
 # Area of each fastener [m^2]
-fastener_areas = np.array([1,44256E-05, 
-                           1,44256E-05, 
-                           1,44256E-05,
-                           1,44256E-05])
+fastener_areas = np.array([1.44256E-05, 
+                           1.44256E-05, 
+                           1.44256E-05,
+                           1.44256E-05])
 
 # Applied forces [N]
 # F_x = 5.594 * 10 ^(-3)
