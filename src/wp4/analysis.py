@@ -232,6 +232,7 @@ t3_min, tau_3 = calc_min_pull_through_thickness_wall(
 print('\n----------------------- Analysis results -----------------------\n')
 print('Bearing stresses (on backup wall):\n', s_bear_backup)
 print('Bearing strength check: ', check_bearing(s_bear_backup, bearing_strength_backup))
+print(f"ultimate load: {F_plane_f}")
 print('Pull through shear stresses (on backup wall):\n', tau_2)
 print('The backup plate thickness dimension is:\n', t2_min)
 print('\n')
