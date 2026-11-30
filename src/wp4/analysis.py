@@ -16,9 +16,13 @@ fastener_areas = np.array([1,44256E-05,
                            1,44256E-05])
 
 # Applied forces [N]
-F_x = 5.594 * 10 ^(-3)
-F_y = 7.271 * 10 ^(-3)
-F_z = -1.9934
+# F_x = 5.594 * 10 ^(-3)
+# F_y = 7.271 * 10 ^(-3)
+# F_z = -1.9934
+# LAUNCH FOCES------
+F_x = 266
+F_z = 753
+F_y = 266
 M_z = -6.153 * 10 ^(-3)
 
 # Backup plate fastener hole diameter [m]
