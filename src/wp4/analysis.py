@@ -10,41 +10,41 @@ fastener_pos = np.array([[-0.02171425, 0.00428575], # x, z
                             [0.02171425, -0.00428575]])
 
 # Area of each fastener [m^2]
-fastener_areas = np.array([1,44256E-05, 
-                           1,44256E-05, 
-                           1,44256E-05,
-                           1,44256E-05])
+fastener_areas = np.array([1.44256E-05, 
+                           1.44256E-05, 
+                           1.44256E-05,
+                           1.44256E-05])
 
 # Applied forces [N]
-F_x = 5.594 * 10 ^(-3)
-F_y = 7.271 * 10 ^(-3)
-F_z = -1.9934
-M_z = -6.153 * 10 ^(-3)
+F_x = 266
+F_y = 753
+F_z = 266
+M_z = -6.153e-3
 
 # Backup plate fastener hole diameter [m]
 D_2 = 0.0042857
 
 # Backup plate thickness [m]
-t_2 = 0.5
+t_2 = 0.005
 
 # Fastener diameters [m]
 D_fo = 1
 D_fi = 0.5
 
 # Wall thickness [m]
-t_3 = 0.3
+t_3 = 0.003
 
 
 # Number of fasteners (calculated automatically)
 n_f = len(fastener_areas)
 # Bearing strength of backup plate
-bearing_strength_backup = 100
+bearing_strength_backup = 1.4*503000000
 # Yield stress of backup plate
-yield_stress_backup = 100
+yield_stress_backup = 503000000
 # Bearing strength of backup vechicle
-bearing_strength_vehicle = 100
+bearing_strength_vehicle = 1.4*503000000
 # Yield stress of sc wall
-yield_stress_wall = 100
+yield_stress_wall = 503000000
 
 
 # ----- Analysis calculation functions -----
