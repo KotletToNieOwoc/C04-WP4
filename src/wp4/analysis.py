@@ -35,11 +35,11 @@ t_3 = 0
 # Number of fasteners (calculated automatically)
 n_f = len(fastener_pos)
 # Bearing strength of backup plate
-bearing_strength_backup = 1.4*503000000
+bearing_strength_backup = 1.4*506000000
 # Yield stress of backup plate
 yield_stress_backup = 503000000
 # Bearing strength of backup vechicle
-bearing_strength_vehicle = 1.4*503000000
+bearing_strength_vehicle = 1.4*506000000
 # Yield stress of sc wall
 yield_stress_wall = 503000000
 
@@ -188,15 +188,6 @@ while run:
 
 
 print('\n----------------------- Analysis results -----------------------\n')
-print("backup thickness = ",t_2)
-print("wall thickness = ", t_3)
-# print('Bearing stresses (on backup wall):\n', s_bear_backup)
-# print('Bearing strength check: ', check_bearing(s_bear_backup, bearing_strength_backup))
-# print('Pull through shear stresses (on backup wall):\n', s_shear_backup)
-# print('Von Mises: ', check_von_mises(s_shear_backup, s_normal_backup, yield_stress_backup))
-# print('\n')
-# print('Bearing stresses (on vehicle wall):\n', s_bear_vehicle)
-# print('Bearing strength check: ', check_bearing(s_bear_vehicle, bearing_strength_vehicle))
-# print('Pull through shear stresses (on vehicle wall):\n', s_shear_vehicle)
-# print('Von Mises: ', check_von_mises(s_shear_vehicle, s_normal_vehicle, yield_stress_wall))
+print(f"backup thickness = {t_2*1000} mm",)
+print(f"wall thickness = {t_3*1000} mm")
 print('\n----------------------------------------------------------------')
