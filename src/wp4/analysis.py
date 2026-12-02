@@ -11,14 +11,14 @@ F_z = 266
 M_z = -6.153e-3
 
 # Backup plate fastener hole diameter [m]
-D_2 = 0.005
+D_2 = 0.004
 
 # Backup plate thickness [m]
 t_2 = 0
 
 # Fastener diameters [m]
-D_fo = 0.008
-D_fi = 0.005
+D_fo = 0.00398
+D_fi = 0.00597
 
 # Fastener area [m^2]
 fastener_areas = math.pi * ((D_fi / 2)**2)
@@ -28,13 +28,13 @@ t_3 = 0
 
 # fastener pos
 # CORRESPONDS TO FLANGE
-w = 0.036
+w = 0.025
 t1 = 0.004
 
 # other inputs
-h = 0.12
-e1 = 1.5*D_2
-e3 = 0.013636
+h = 2.4*t1
+e1 = 1.875*D_2
+e3 = 1.25*D_2
 x_pos = h/2 + t1 + e3
 z_pos = w/2 - e1
 fastener_pos = np.array([[-x_pos, z_pos], [-x_pos, -z_pos], [x_pos, z_pos], [x_pos, -z_pos]])
