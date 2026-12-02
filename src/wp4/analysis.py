@@ -9,12 +9,6 @@ fastener_pos = np.array([[-0.02171425, 0.00428575], # x, z
                             [0.02171425, 0.00428575],
                             [0.02171425, -0.00428575]])
 
-# Area of each fastener [m^2]
-fastener_areas = np.array([1.44256E-05, 
-                           1.44256E-05, 
-                           1.44256E-05,
-                           1.44256E-05])
-
 # Applied forces [N]
 F_x = 266
 F_y = 753
@@ -31,12 +25,15 @@ t_2 = 0
 D_fo = 0.008141
 D_fi = 0.005472
 
+# Fastener area [m^2]
+fastener_areas = math.pi * ((D_fi / 2)**2)
+
 # Wall thickness [m]
 t_3 = 0
 
 
 # Number of fasteners (calculated automatically)
-n_f = len(fastener_areas)
+n_f = len(fastener_pos)
 # Bearing strength of backup plate
 bearing_strength_backup = 1.4*503000000
 # Yield stress of backup plate
@@ -166,7 +163,7 @@ def analyse_failures():
     backup_pull_pass = check_von_mises(s_shear_backup, s_normal_backup, yield_stress_backup / safety_factor)[1]
 
     wall_bearing_pass = check_bearing(s_bear_vehicle, bearing_strength_vehicle / safety_factor)
-    wall_pull_pass = check_von_mises(s_shear_vehicle, s_normal_vehicle, yield_stress_wall/ safety_factor)[1]
+    wall_pull_pass = check_von_mises(s_shear_vehicle, s_normal_vehicle, yield_stress_wall / safety_factor)[1]
 
     return backup_bearing_pass, backup_pull_pass, wall_bearing_pass, wall_pull_pass
 
