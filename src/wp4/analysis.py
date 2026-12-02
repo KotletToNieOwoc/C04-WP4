@@ -26,14 +26,15 @@ F_y = 266
 M_z = -6.153e-3
 
 # Backup plate fastener hole diameter [m]
-D_2 = 0.0042857
+D_2 = 0.005454546
+e_1 = 1.5*D_2
 
 # Backup plate thickness [m]
 t_2 = 0.5
 
 # Fastener diameters [m]
-D_fo = 1
-D_fi = 0.5
+D_fo = 0.008141
+D_fi = 0.005427
 
 # Wall thickness [m]
 t_3 = 0.3
