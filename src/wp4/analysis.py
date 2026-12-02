@@ -176,7 +176,6 @@ print("\n")
 run = True
 while run:
     b_bear, b_pull, w_bear, w_pull = analyse_failures()
-
     if not (all(b_bear) and all(b_pull)):
         t_2 += t_step
 
