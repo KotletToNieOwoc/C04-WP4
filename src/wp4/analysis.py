@@ -25,14 +25,14 @@ M_z = -6.153e-3
 D_2 = 0.0042857
 
 # Backup plate thickness [m]
-t_2 = 0.005
+t_2 = 0
 
 # Fastener diameters [m]
-D_fo = 1
-D_fi = 0.5
+D_fo = 0.008141
+D_fi = 0.005472
 
 # Wall thickness [m]
-t_3 = 0.003
+t_3 = 0
 
 
 # Number of fasteners (calculated automatically)
@@ -159,20 +159,37 @@ def analyse_failures():
     s_shear_backup, s_normal_backup = calc_pull_through_stress(F_pull_f, D_fi, D_fo, t_2)
     s_shear_vehicle, s_normal_vehicle = calc_pull_through_stress(F_pull_f, D_fi, D_fo, t_3)
 
+    backup_bearing_pass = check_bearing(s_bear_backup, bearing_strength_backup)
+    backup_pull_pass = check_von_mises(s_shear_backup, s_normal_backup, yield_stress_backup)[1]
 
+    wall_bearing_pass = check_bearing(s_bear_vehicle, bearing_strength_vehicle)
+    wall_pull_pass = check_von_mises(s_shear_vehicle, s_normal_vehicle, yield_stress_wall)[1]
+
+    return backup_bearing_pass, backup_pull_pass, wall_bearing_pass, wall_pull_pass
 
 # Optimization of thickness
-t_step = 0.05
+t_step = 0.0000005
 
 np.set_printoptions(precision=2)
 print("\n")
 
 run = True
 while run:
-    t_2 = analyse_failures()
-    t_3 = analyse_failures()
+    b_bear, b_pull, w_bear, w_pull = analyse_failures()
 
-# print('\n----------------------- Analysis results -----------------------\n')
+    if not (all(b_bear) and all(b_pull)):
+        t_2 += t_step
+
+    if not (all(w_bear) and all(w_pull)):
+        t_3 += t_step
+
+    if all((all(b_bear), all(b_pull), all(w_bear), all(w_pull))):
+        run = False
+
+
+print('\n----------------------- Analysis results -----------------------\n')
+print("backup thickness = ",t_2)
+print("wall thickness = ", t_3)
 # print('Bearing stresses (on backup wall):\n', s_bear_backup)
 # print('Bearing strength check: ', check_bearing(s_bear_backup, bearing_strength_backup))
 # print('Pull through shear stresses (on backup wall):\n', s_shear_backup)
@@ -182,15 +199,4 @@ while run:
 # print('Bearing strength check: ', check_bearing(s_bear_vehicle, bearing_strength_vehicle))
 # print('Pull through shear stresses (on vehicle wall):\n', s_shear_vehicle)
 # print('Von Mises: ', check_von_mises(s_shear_vehicle, s_normal_vehicle, yield_stress_wall))
-# print('\n----------------------------------------------------------------')
-    
-
-
-def find_min_thickness():
-    while True:
-        analyse_failures()
-
-        
-
-# Optimize thickness
-def optimize_thickness():
+print('\n----------------------------------------------------------------')
