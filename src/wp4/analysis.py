@@ -22,7 +22,7 @@ F_z = 266
 M_z = -6.153e-3
 
 # Backup plate fastener hole diameter [m]
-D_2 = 0.0042857
+D_2 = 0.00545454
 
 # Backup plate thickness [m]
 t_2 = 0
@@ -45,6 +45,9 @@ yield_stress_backup = 503000000
 bearing_strength_vehicle = 1.4*503000000
 # Yield stress of sc wall
 yield_stress_wall = 503000000
+
+
+safety_factor = 1.5
 
 
 # ----- Analysis calculation functions -----
@@ -159,16 +162,16 @@ def analyse_failures():
     s_shear_backup, s_normal_backup = calc_pull_through_stress(F_pull_f, D_fi, D_fo, t_2)
     s_shear_vehicle, s_normal_vehicle = calc_pull_through_stress(F_pull_f, D_fi, D_fo, t_3)
 
-    backup_bearing_pass = check_bearing(s_bear_backup, bearing_strength_backup)
-    backup_pull_pass = check_von_mises(s_shear_backup, s_normal_backup, yield_stress_backup)[1]
+    backup_bearing_pass = check_bearing(s_bear_backup, bearing_strength_backup / safety_factor)
+    backup_pull_pass = check_von_mises(s_shear_backup, s_normal_backup, yield_stress_backup / safety_factor)[1]
 
-    wall_bearing_pass = check_bearing(s_bear_vehicle, bearing_strength_vehicle)
-    wall_pull_pass = check_von_mises(s_shear_vehicle, s_normal_vehicle, yield_stress_wall)[1]
+    wall_bearing_pass = check_bearing(s_bear_vehicle, bearing_strength_vehicle / safety_factor)
+    wall_pull_pass = check_von_mises(s_shear_vehicle, s_normal_vehicle, yield_stress_wall/ safety_factor)[1]
 
     return backup_bearing_pass, backup_pull_pass, wall_bearing_pass, wall_pull_pass
 
 # Optimization of thickness
-t_step = 0.0000005
+t_step = 0.0000001
 
 np.set_printoptions(precision=2)
 print("\n")
