@@ -16,10 +16,10 @@ fastener_areas = np.array([1,44256E-05,
                            1,44256E-05])
 
 # Applied forces [N]
-F_x = 5.594 * 10 ^(-3)
-F_y = 7.271 * 10 ^(-3)
+F_x = 5.594 * 10 ** (-3)
+F_y = 7.271 * 10 ** (-3)
 F_z = -1.9934
-M_z = -6.153 * 10 ^(-3)
+M_z = -6.153 * 10 ** (-3)
 
 # Backup plate fastener hole diameter [m]
 D_2 = 0.0042857
@@ -145,26 +145,52 @@ def check_von_mises(tau, sigma, sigma_yield):
 
 
 
+
+
+
 # ----- Analysis program -----
+def analyse_failures():
+    x_cg, z_cg = calc_cg()
+    M_y = calc_M_y(x_cg=x_cg, z_cg=z_cg)
+    F_plane_f = calc_in_plane_forces(M_y, x_cg, z_cg)
+    s_bear_backup = calc_bearing_stress(F_plane_f, D_2, t_2)
+    s_bear_vehicle = calc_bearing_stress(F_plane_f, D_2, t_3)
+    F_pull_f = calc_out_plane_forces(M_z, x_cg)
+    s_shear_backup, s_normal_backup = calc_pull_through_stress(F_pull_f, D_fi, D_fo, t_2)
+    s_shear_vehicle, s_normal_vehicle = calc_pull_through_stress(F_pull_f, D_fi, D_fo, t_3)
+
+
+
+# Optimization of thickness
+t_step = 0.05
+
 np.set_printoptions(precision=2)
 print("\n")
-x_cg, z_cg = calc_cg()
-M_y = calc_M_y(x_cg=x_cg, z_cg=z_cg)
-F_plane_f = calc_in_plane_forces(M_y, x_cg, z_cg)
-s_bear_backup = calc_bearing_stress(F_plane_f, D_2, t_2)
-s_bear_vehicle = calc_bearing_stress(F_plane_f, D_2, t_3)
-F_pull_f = calc_out_plane_forces(M_z, x_cg)
-s_shear_backup, s_normal_backup = calc_pull_through_stress(F_pull_f, D_fi, D_fo, t_2)
-s_shear_vehicle, s_normal_vehicle = calc_pull_through_stress(F_pull_f, D_fi, D_fo, t_3)
 
-print('\n----------------------- Analysis results -----------------------\n')
-print('Bearing stresses (on backup wall):\n', s_bear_backup)
-print('Bearing strength check: ', check_bearing(s_bear_backup, bearing_strength_backup))
-print('Pull through shear stresses (on backup wall):\n', s_shear_backup)
-print('Von Mises: ', check_von_mises(s_shear_backup, s_normal_backup, yield_stress_backup))
-print('\n')
-print('Bearing stresses (on vehicle wall):\n', s_bear_vehicle)
-print('Bearing strength check: ', check_bearing(s_bear_vehicle, bearing_strength_vehicle))
-print('Pull through shear stresses (on vehicle wall):\n', s_shear_vehicle)
-print('Von Mises: ', check_von_mises(s_shear_vehicle, s_normal_vehicle, yield_stress_wall))
-print('\n----------------------------------------------------------------')
+run = True
+while run:
+    t_2 = analyse_failures()
+    t_3 = analyse_failures()
+
+# print('\n----------------------- Analysis results -----------------------\n')
+# print('Bearing stresses (on backup wall):\n', s_bear_backup)
+# print('Bearing strength check: ', check_bearing(s_bear_backup, bearing_strength_backup))
+# print('Pull through shear stresses (on backup wall):\n', s_shear_backup)
+# print('Von Mises: ', check_von_mises(s_shear_backup, s_normal_backup, yield_stress_backup))
+# print('\n')
+# print('Bearing stresses (on vehicle wall):\n', s_bear_vehicle)
+# print('Bearing strength check: ', check_bearing(s_bear_vehicle, bearing_strength_vehicle))
+# print('Pull through shear stresses (on vehicle wall):\n', s_shear_vehicle)
+# print('Von Mises: ', check_von_mises(s_shear_vehicle, s_normal_vehicle, yield_stress_wall))
+# print('\n----------------------------------------------------------------')
+    
+
+
+def find_min_thickness():
+    while True:
+        analyse_failures()
+
+        
+
+# Optimize thickness
+def optimize_thickness():
