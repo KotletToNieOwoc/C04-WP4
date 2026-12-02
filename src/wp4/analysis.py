@@ -4,10 +4,10 @@ import math
 # ----- Inputs -----
 
 # Position of each fastener with respect to origin at centroid of backup plate [m]
-fastener_pos = np.array([[-0.02171425, 0.00428575], # x, z
-                            [-0.02171425, -0.00428575],
-                            [0.02171425, 0.00428575],
-                            [0.02171425, -0.00428575]])
+fastener_pos = np.array([[-0.01725, 0.00625], # x, z
+                            [-0.01725, -0.00625],
+                            [0.01725, 0.00625],
+                            [0.01725, -0.00625]])
 
 # Applied forces [N]
 F_x = 266
@@ -16,14 +16,14 @@ F_z = 266
 M_z = -6.153e-3
 
 # Backup plate fastener hole diameter [m]
-D_2 = 0.00545454
+D_2 = 0.005
 
 # Backup plate thickness [m]
 t_2 = 0
 
 # Fastener diameters [m]
-D_fo = 0.008141
-D_fi = 0.005472
+D_fo = 0.008
+D_fi = 0.005
 
 # Fastener area [m^2]
 fastener_areas = math.pi * ((D_fi / 2)**2)
