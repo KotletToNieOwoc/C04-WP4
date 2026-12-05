@@ -2,8 +2,6 @@ import numpy as np
 import math
 
 # ----- Inputs -----
-
-
 # Applied forces [N]
 F_x = 266
 F_y = 753
@@ -11,29 +9,27 @@ F_z = 266
 M_z = -6.153e-3
 
 # Backup plate fastener hole diameter [m]
-D_2 = 0.004
+D_2 = 0.003
 
 # Backup plate thickness [m]
 t_2 = 0
 
 # Fastener diameters [m]
-D_fo = 0.00398
-D_fi = 0.00597
-
-
+D_fo = 0.002985
+D_fi = 0.0044775
 
 # Wall thickness [m]
 t_3 = 0
 
 # fastener pos
 # CORRESPONDS TO FLANGE
-w = 0.025
+w = 0.02
 t1 = 0.004
 
 # other inputs
 h = 2.4*t1
-e1 = 1.875*D_2
-e3 = 1.25*D_2
+e1 = 2.08333*D_2
+e3 = 2.5*D_2
 x_pos = h/2 + t1 + e3
 z_pos = w/2 - e1
 fastener_pos = np.array([[-x_pos, z_pos], [-x_pos, -z_pos], [x_pos, z_pos], [x_pos, -z_pos]])
