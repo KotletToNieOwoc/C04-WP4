@@ -2,19 +2,6 @@ import numpy as np
 import math
 
 # ----- Inputs -----
-
-# Position of each fastener with respect to origin at centroid of backup plate [m]
-fastener_pos = np.array([[-0.02171425, 0.00428575], # x, z
-                            [-0.02171425, -0.00428575],
-                            [0.02171425, 0.00428575],
-                            [0.02171425, -0.00428575]])
-
-# Area of each fastener [m^2]
-fastener_areas = np.array([1.44256E-05, 
-                           1.44256E-05, 
-                           1.44256E-05,
-                           1.44256E-05])
-
 # Applied forces [N]
 F_x = 266
 F_y = 753
@@ -28,12 +15,24 @@ D_2 = 0.0042857
 t_2 = 0.005
 
 # Fastener diameters [m]
-D_fo = 1
-D_fi = 0.5
+D_fo = 0.00398
+D_fi = 0.00597
 
 # Wall thickness [m]
-t_3 = 0.003
+t_3 = 0
 
+# fastener pos
+# CORRESPONDS TO FLANGE
+w = 0.02
+t1 = 0.004
+
+# other inputs
+h = 2.4*t1
+e1 = 1.875*D_2
+e3 = 1.25*D_2
+x_pos = h/2 + t1 + e3
+z_pos = w/2 - e1
+fastener_pos = np.array([[-x_pos, z_pos], [-x_pos, -z_pos], [x_pos, z_pos], [x_pos, -z_pos]])
 
 # Number of fasteners (calculated automatically)
 n_f = len(fastener_areas)
